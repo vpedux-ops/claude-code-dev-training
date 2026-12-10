@@ -2,6 +2,9 @@
 set -e
 echo "=== Checking Core Tools ==="
 git --version
+java -version
+mvn -version | head -n 1
+gradle -version | grep "Gradle "
 node -v && npm -v
 python3 --version && pytest --version
 docker --version && docker compose version
