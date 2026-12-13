@@ -1,0 +1,14 @@
+2026-12-11 08:41:02.114 INFO  [http-nio-8080-exec-1] OrderController - Received order request for customerId=1 items=2
+2026-12-11 08:41:02.129 INFO  [http-nio-8080-exec-1] DiscountEngine - Applied VIP threshold discount 15% for order subtotal=640.00
+2026-12-11 08:41:02.148 INFO  [http-nio-8080-exec-1] OrderService - Order 1041 persisted total=587.52
+2026-12-11 08:41:02.155 INFO  [http-nio-8080-exec-1] InvoiceService - Issued invoice INV-2026-1041
+2026-12-11 08:42:15.402 WARN  [http-nio-8080-exec-4] OrderRepository - Slow query detected: findOrdersWithItems took 3842ms (N+1 queries=142)
+2026-12-11 08:43:09.008 INFO  [http-nio-8080-exec-7] OrderController - Received order request for customerId=3 items=1
+2026-12-11 08:43:09.019 INFO  [http-nio-8080-exec-7] OrderService - Order 1042 persisted total=89.00
+2026-12-11 08:43:09.024 ERROR [http-nio-8080-exec-7] OrderController - Unhandled exception processing order for customerId=3
+java.lang.NullPointerException: Cannot invoke "String.toLowerCase()" because the return value of "com.enterprise.legacy.model.Customer.getEmail()" is null
+	at com.enterprise.legacy.service.NotificationService.sendOrderConfirmation(NotificationService.java:24)
+	at com.enterprise.legacy.service.OrderService.placeOrder(OrderService.java:86)
+	at com.enterprise.legacy.controller.OrderController.submitOrder(OrderController.java:31)
+2026-12-11 08:44:51.771 WARN  [batch-worker-1] BillingReportController - Monthly report query exceeded 4000ms SLA threshold
+2026-12-11 08:45:12.310 ERROR [etl-runner] daily_settlement_etl - ValueError: could not convert string to float: 'INVALID_AMT' at row 4
